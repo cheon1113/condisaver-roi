@@ -243,13 +243,22 @@
       </div>
 
       <div class="field" style="margin-bottom:0;">
-        <div style="display:flex; gap:8px; font-size:12px; align-items:center; flex-wrap:wrap;">
-          <span id="lbl-price" style="color:var(--muted);">기기 단가</span>
-          <input class="num-in mono" id="in-price" type="number" min="1" max="5000" value="51" oninput="syncRoi('price', this.value)"> <span id="unit-price">만원</span>
-          <span id="lbl-install" style="color:var(--muted); margin-left:auto;">설치 공임</span>
-          <input class="num-in mono" id="in-install" type="number" min="0" max="500" value="0" oninput="syncRoi('install', this.value)"> <span id="unit-install">만원</span>
-          <span id="lbl-material" style="color:var(--muted); margin-left:auto;">배관·자재비</span>
-          <input class="num-in mono" id="in-material" type="number" min="0" max="500" value="0" oninput="syncRoi('material', this.value)"> <span id="unit-material">만원</span>
+        <div style="display:flex; gap:8px 14px; font-size:12px; align-items:center; flex-wrap:wrap;">
+          <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+            <span id="lbl-price" style="color:var(--muted);">기기 단가</span>
+            <input class="num-in mono" id="in-price" type="number" min="1" max="5000" value="51" oninput="syncRoi('price', this.value)">
+            <span id="unit-price">만원</span>
+          </span>
+          <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+            <span id="lbl-install" style="color:var(--muted);">설치 공임</span>
+            <input class="num-in mono" id="in-install" type="number" min="0" max="500" value="0" oninput="syncRoi('install', this.value)">
+            <span id="unit-install">만원</span>
+          </span>
+          <span style="display:inline-flex; align-items:center; gap:4px; white-space:nowrap;">
+            <span id="lbl-material" style="color:var(--muted);">배관·자재비</span>
+            <input class="num-in mono" id="in-material" type="number" min="0" max="500" value="0" oninput="syncRoi('material', this.value)">
+            <span id="unit-material">만원</span>
+          </span>
         </div>
       </div>
     </div>
@@ -348,8 +357,8 @@ const I18N = {
     barAfter: "컨디세이버 도입 (전기료+도입비)",
     summaryTitle: "결과 요약 (길게 눌러 복사)",
     txtKakao: "카카오톡 1:1 상담 바로가기",
-    txtCall: "📞 직통 상담",
-    txtOffice: "🏢 대표 전화",
+    txtCall: "📞 직통 상담 (010-9583-8982)",
+    txtOffice: "🏢 대표 전화 (070-8650-4421)",
     trust: "인증·근거: KCL 공인 시험성적서(CT26-020630K) · KC 안전인증(R-R-GEOG-CS-10026S) · 특허 출원 2건 · 제조물배상책임보험 1억 원",
     unitYear: " / 년",
     opMonths: " 가동개월",
