@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e9">
+<title>오늘의 꿀템 모음 | 생활정보 첼린저</title>
+<meta name="description" content="쇼츠에서 소개한 입소문 난 생활 아이템을 한곳에서 모아 보여 드려요. 손난로 등 겨울 꿀템 모음.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="오늘의 꿀템 모음 | 생활정보 첼린저">
+<meta property="og:description" content="쇼츠에서 소개한 입소문 난 생활 아이템을 한곳에서 모아 보여 드려요.">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+<style>
+  :root {
+    --bg: #fff6e9;
+    --bg2: #ffeede;
+    --card: #ffffff;
+    --ink: #2b2320;
+    --ink-soft: #6b5e57;
+    --line: #f1e2d3;
+    --accent: #e8562a;
+    --accent-2: #ff8a3d;
+    --chip: #fff1e6;
+    --chip-ink: #b4461c;
+    --mint: #e9f7ee;
+    --mint-ink: #1f7a45;
+    --radius: 22px;
+    --shadow: 0 8px 24px rgba(120, 72, 30, .10), 0 1px 2px rgba(120, 72, 30, .06);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR",
+                 "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(120% 60% at 50% 0%, #fffaf2 0%, rgba(255, 250, 242, 0) 60%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+
+  .wrap {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 28px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+
+  /* ---------- 헤더 ---------- */
+  .hero {
+    text-align: center;
+    padding: 8px 4px 20px;
+  }
+
+  .brand {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--chip-ink);
+    background: var(--chip);
+    border: 1px solid #ffd9c2;
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin: 0 0 14px;
+  }
+
+  .hero h1 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -.02em;
+    font-weight: 800;
+  }
+
+  .hero h1 .flame { display: inline-block; }
+
+  .hero p {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--ink-soft);
+  }
+
+  /* ---------- 상단 고지 ---------- */
+  .notice {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    background: #fffdf8;
+    border: 1px dashed #ecd6c2;
+    border-radius: 14px;
+    padding: 11px 13px;
+    margin: 0 0 18px;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .notice svg { flex: 0 0 auto; margin-top: 2px; }
+
+  /* ---------- 상품 카드 ---------- */
+  .cards { display: grid; gap: 20px; }
+
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid rgba(241, 226, 211, .9);
+  }
+
+  .card-media {
+    position: relative;
+    background: #fbf5ee;
+    aspect-ratio: 1 / 0.92;
+    overflow: hidden;
+  }
+
+  .card-media img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rank {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(43, 35, 32, .82);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 5px 11px;
+    backdrop-filter: blur(4px);
+  }
+
+  .ribbon {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 800;
+    border-radius: 999px;
+    padding: 5px 11px;
+    box-shadow: 0 4px 10px rgba(232, 86, 42, .35);
+  }
+
+  .card-body { padding: 18px 18px 20px; }
+
+  .kicker {
+    margin: 0 0 6px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .01em;
+  }
+
+  .card h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    line-height: 1.35;
+    letter-spacing: -.01em;
+    font-weight: 800;
+  }
+
+  .maker {
+    margin: 0 0 12px;
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .discount {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .price {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.1;
+  }
+
+  .ship {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 8px 0 14px;
+  }
+
+  .ship span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--mint-ink);
+    background: var(--mint);
+    border-radius: 8px;
+    padding: 4px 9px;
+  }
+
+  .specs {
+    list-style: none;
+    margin: 0 0 16px;
+    padding: 0;
+    display: grid;
+    gap: 7px;
+  }
+
+  .specs li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #443a35;
+  }
+
+  .specs li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-2), var(--accent));
+  }
+
+  .cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 16px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+    color: #fff;
+    font-size: 16.5px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    box-shadow: 0 8px 18px rgba(232, 86, 42, .30);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .cta:active {
+    transform: translateY(1px) scale(.99);
+    box-shadow: 0 4px 10px rgba(232, 86, 42, .28);
+    filter: brightness(.97);
+  }
+
+  .cta:focus-visible {
+    outline: 3px solid #2b2320;
+    outline-offset: 3px;
+  }
+
+  .cta .arrow { font-weight: 700; }
+
+  .card-note {
+    margin: 10px 2px 0;
+    font-size: 11.5px;
+    color: #9a8b82;
+    text-align: center;
+  }
+
+  /* ---------- 푸터 ---------- */
+  .footer {
+    margin-top: 28px;
+    padding: 18px 16px 4px;
+    border-top: 1px solid var(--line);
+    text-align: center;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: #8c7d74;
+  }
+
+  .footer p { margin: 0 0 6px; }
+  .footer .copy { margin-top: 12px; color: #a99a91; }
+
+  @media (max-width: 360px) {
+    .hero h1 { font-size: 24px; }
+    .price { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="brand">생활정보 첼린저</p>
+    <h1><span class="flame" aria-hidden="true">🔥</span> 오늘의 꿀템 모음</h1>
+    <p>쇼츠에서 소개한 입소문 난 생활 아이템만 골라 담았어요.</p>
+  </header>
+
+  <aside class="notice" aria-label="안내">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b4461c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+    <span>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</span>
+  </aside>
+
+  <!-- ▼ 새 상품은 아래 <article class="card"> 블록을 복사해 추가하세요 ▼ -->
+  <section class="cards" aria-label="추천 상품">
+
+    <!-- 상품 1 -->
+    <article class="card">
+      <div class="card-media">
+        <img src="images/molancano.jpg" alt="모란카노 대용량 듀얼 마그네틱 손난로 두 개" width="584" height="526" loading="eager" fetchpriority="high">
+        <span class="rank">1위 · 리뷰 많은 인기템</span>
+        <span class="ribbon">13% 할인</span>
+      </div>
+      <div class="card-body">
+        <p class="kicker">가성비 최고 · 검증된 리뷰</p>
+        <h2>모란카노 대용량 듀얼 마그네틱 손난로</h2>
+        <p class="maker">MHW-3000</p>
+
+        <div class="price-row">
+          <span class="discount">13%</span>
+          <strong class="price">19,800원</strong>
+        </div>
+        <div class="ship">
+          <span>무료배송</span>
+          <span>내일도착</span>
+        </div>
+
+        <ul class="specs">
+          <li>리뷰 867건 · 평점 4.85</li>
+          <li>합계 6,000mAh</li>
+          <li>3단 온도 (45·55·60℃)</li>
+          <li>KC 인증</li>
+        </ul>
+
+        <a class="cta" href="https://naver.me/xUZdQa9C" target="_blank" rel="noopener sponsored">
+          네이버에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="card-note">버튼을 누르면 네이버 상품 페이지로 이동합니다.</p>
+      </div>
+    </article>
+
+    <!-- 상품 2 -->
+    <article class="card">
+      <div class="card-media">
+        <img src="images/bear.jpg" alt="곰돌이 자석 분리형 충전식 손난로를 양손에 쥔 모습" width="512" height="508" loading="lazy">
+        <span class="rank">2위 · 귀여운 디자인</span>
+        <span class="ribbon">20% 할인</span>
+      </div>
+      <div class="card-body">
+        <p class="kicker">자석으로 붙였다 떼는 양손 손난로</p>
+        <h2>곰돌이 자석 분리형 충전식 손난로</h2>
+        <p class="maker">미사리유통</p>
+
+        <div class="price-row">
+          <span class="discount">20%</span>
+          <strong class="price">44,800원</strong>
+        </div>
+        <div class="ship">
+          <span>무료배송</span>
+        </div>
+
+        <ul class="specs">
+          <li>자석 분리형 양손 사용</li>
+          <li>USB 충전식</li>
+          <li>화이트 / 옐로우 2색</li>
+        </ul>
+
+        <a class="cta" href="https://naver.me/5su1zumZ" target="_blank" rel="noopener sponsored">
+          네이버에서 최저가 확인하기 <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="card-note">버튼을 누르면 네이버 상품 페이지로 이동합니다.</p>
+      </div>
+    </article>
+
+  </section>
+  <!-- ▲ 새 상품 추가 끝 ▲ -->
+
+  <footer class="footer">
+    <p>이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다.</p>
+    <p>가격·재고·할인 조건은 클릭 시점의 판매 페이지 기준과 다를 수 있습니다.</p>
+    <p class="copy">© 오늘의 꿀템 모음</p>
+  </footer>
+
+</main>
+</body>
+</html>
